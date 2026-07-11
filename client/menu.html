@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathBlitz - Choose Mode</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .menu-container { width: 90%; max-width: 900px; text-align: left; }
+        .greeting { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 0px;}
+        .title { font-size: 2.5rem; font-weight: bold; margin-top: 5px; margin-bottom: 2rem;}
+        
+        .grid-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
+        .mode-card { background-color: var(--card-bg); border-radius: 16px; padding: 1.5rem; cursor: pointer; border: 2px solid transparent;}
+        .mode-card:hover { border-color: #1e293b; }
+        
+        .badge { display: inline-block; padding: 0.25rem 0.6rem; font-size: 0.75rem; font-weight: bold; border-radius: 20px; text-transform: uppercase; margin-bottom: 1rem;}
+        .badge.easy { background-color: rgba(16, 185, 129, 0.2); color: var(--easy-color); }
+        .badge.medium { background-color: rgba(245, 158, 11, 0.2); color: var(--medium-color); }
+        .badge.hard { background-color: rgba(239, 68, 68, 0.2); color: var(--hard-color); }
+        
+        .mode-title { font-size: 1.3rem; font-weight: bold; margin-bottom: 0.5rem; }
+        .mode-desc { font-size: 0.9rem; color: var(--text-muted); }
+        
+        .grid-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .action-card { background-color: rgba(22, 31, 51, 0.5); border: 1px solid #1e293b; border-radius: 12px; padding: 1rem; text-align: center; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="menu-container">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <p class="greeting">Hey, <span id="display-name">nabhya</span>! 👋</p>
+                <h1 class="title">Choose Your Mode</h1>
+            </div>
+            <h2 class="logo-text" style="font-size: 2rem;">Math<span>Blitz</span></h2>
+        </div>
+
+        <div class="grid-modes">
+            <div class="mode-card" data-mode="easy">
+                <span class="badge easy">Easy</span>
+                <div class="mode-title">Addition &<br>Subtraction</div>
+                <div class="mode-desc">Numbers 1–20</div>
+            </div>
+            <div class="mode-card" data-mode="medium">
+                <span class="badge medium">Medium</span>
+                <div class="mode-title">Add, Subtract &<br>Multiply</div>
+                <div class="mode-desc">Numbers 1–50</div>
+            </div>
+            <div class="mode-card" data-mode="hard">
+                <span class="badge hard">Hard</span>
+                <div class="mode-title">All Operations</div>
+                <div class="mode-desc">Numbers 1–100</div>
+            </div>
+        </div>
+
+        <div class="grid-actions">
+            <div class="action-card" id="action-solo">
+                <div style="font-size: 1.2rem;">🎯 Train Alone</div>
+                <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Solo practice</div>
+            </div>
+            <div class="action-card" id="action-friends">
+                <div style="font-size: 1.2rem;">👥 Play with Friends</div>
+                <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Shareable lobby</div>
+            </div>
+            <div class="action-card" id="action-matchmaking">
+                <div style="font-size: 1.2rem;">🌐 Find Online Opponent</div>
+                <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Random matchmaking</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/menu.js"></script>
+</body>
+</html>

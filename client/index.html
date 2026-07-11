@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathBlitz - Welcome</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="centered-layout">
+    <div class="background-symbols"></div>
+    
+    <div id="login-container" class="main-card">
+        <h1 class="logo-text">Math<span>Blitz</span></h1>
+        <p class="tagline">MATH. SPEED. GLORY.</p>
+        
+        <div class="auth-buttons">
+            <button id="btn-guest" class="btn btn-primary">⚡ Play as Guest</button>
+            <button id="btn-google" class="btn btn-secondary">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google logo" width="18"> 
+                Login with Google
+            </button>
+        </div>
+        <p class="subtext">No account needed — just pick a name and play!</p>
+    </div>
+
+    <div id="name-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>What’s your name?</h2>
+            <p>We’ll use this to track your score.</p>
+            <input type="text" id="username-input" placeholder="Enter your name..." autocomplete="off">
+            <button id="btn-lets-go" class="btn btn-submit">Let’s Go →</button>
+        </div>
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+</html>

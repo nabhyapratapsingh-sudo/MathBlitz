@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathBlitz - Private Lobby</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--bg-color);
+            margin: 0;
+        }
+        .lobby-container {
+            background-color: var(--card-bg);
+            border-radius: 24px;
+            padding: 2.5rem;
+            width: 90%;
+            max-width: 480px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .lobby-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        .lobby-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+        .code-display-box {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--neon-green);
+            background: #0f172a;
+            padding: 1rem;
+            border-radius: 16px;
+            border: 2px dashed #1e293b;
+            letter-spacing: 4px;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+        .link-share-bar {
+            display: flex;
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 6px;
+            margin-bottom: 2rem;
+            border: 1px solid #1e293b;
+        }
+        .link-url-text {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            flex: 1;
+            padding: 0.5rem;
+            font-size: 0.85rem;
+            text-overflow: ellipsis;
+            outline: none;
+        }
+        .copy-action-btn {
+            background: #1e293b;
+            color: white;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .copy-action-btn:hover {
+            background: #334155;
+        }
+        .player-status-list {
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+        .player-card-slot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #0f172a;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 0.75rem;
+            border: 1px solid #1e293b;
+        }
+        .badge-tag {
+            background: var(--easy-color);
+            color: black;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="lobby-container">
+        <div class="lobby-title">
+            Your Lobby 
+            <span class="badge-tag" id="lobby-mode-tag">EASY</span>
+        </div>
+        
+        <div class="lobby-label">Lobby Code</div>
+        <div id="room-code-display" class="code-display-box">------</div>
+
+        <div class="link-share-bar">
+            <input type="text" id="share-link-field" class="link-url-text" value="Connecting to matchmaking engine..." readonly>
+            <button id="btn-copy-link" class="copy-action-btn">Copy Link</button>
+        </div>
+
+        <div class="lobby-label" style="text-align: left; font-weight: bold; margin-bottom: 0.5rem;">PLAYERS</div>
+        <div id="player-list-box" class="player-status-list">
+            <div class="player-card-slot">
+                <span>⏳ Authenticating session...</span>
+            </div>
+        </div>
+
+        <button id="btn-start-game" class="btn btn-primary hidden" style="margin-top: 1rem; width: 100%;">Start Game →</button>
+        <button id="btn-leave" class="btn btn-secondary" style="margin-top: 0.5rem; width: 100%;">← Back</button>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        // Blank parameters auto-targets the exact host domain url
+        const socket = io();
+        const username = localStorage.getItem("blitz_username") || "Player_" + Math.floor(Math.random() * 9000 + 1000);
+        const mode = localStorage.getItem("blitz_selected_mode") || "easy";
+        
+        const urlParams = new URLSearchParams(window.location.search);
+        const targetCode = urlParams.get("room");
+
+        socket.emit("createOrJoinFriendLobby", { username, mode, targetCode });
+
+        socket.on("lobbyState", ({ roomId, players, mode: roomMode }) => {
+            document.getElementById("room-code-display").textContent = roomId;
+            document.getElementById("lobby-mode-tag").textContent = roomMode.toUpperCase();
+            
+            // Auto-generates the share link based on Render's address instead of hardcoded IPs
+            document.getElementById("share-link-field").value = `${window.location.origin}${window.location.pathname}?room=${roomId}`;
+            
+            const container = document.getElementById("player-list-box");
+            container.innerHTML = "";
+            
+            let isCurrentPlayerHost = false;
+            
+            players.forEach(p => {
+                if (p.id === socket.id && p.isHost) {
+                    isCurrentPlayerHost = true;
+                }
+                
+                container.innerHTML += `
+                    <div class="player-card-slot">
+                        <span>👤 ${p.name}</span>
+                        ${p.isHost ? '<span class="badge-tag" style="background:#38bdf8; color:#000;">Host</span>' : '<span class="badge-tag">Ready</span>'}
+                    </div>`;
+            });
+
+            if (players.length < 2) {
+                container.innerHTML += `
+                    <div class="player-card-slot" style="color: var(--text-muted); justify-content: center;">
+                        <span>⏳ Waiting for friend to join...</span>
+                    </div>`;
+            }
+
+            const startBtn = document.getElementById("btn-start-game");
+            if (isCurrentPlayerHost && players.length >= 2) {
+                startBtn.classList.remove("hidden");
+            } else {
+                startBtn.classList.add("hidden");
+            }
+        });
+
+        document.getElementById("btn-start-game").addEventListener("click", () => {
+            socket.emit("startFriendMatch");
+        });
+
+        socket.on("friendMatchStarted", (roomData) => {
+            localStorage.setItem("blitz_current_room", JSON.stringify(roomData));
+            window.location.href = "game.html?type=friend";
+        });
+
+        socket.on("lobbyError", (msg) => {
+            alert(msg);
+            window.location.href = "menu.html";
+        });
+
+        document.getElementById("btn-copy-link").addEventListener("click", () => {
+            const linkField = document.getElementById("share-link-field");
+            linkField.select();
+            navigator.clipboard.writeText(linkField.value);
+            document.getElementById("btn-copy-link").textContent = "Copied!";
+            setTimeout(() => document.getElementById("btn-copy-link").textContent = "Copy Link", 2000);
+        });
+
+        document.getElementById("btn-leave").addEventListener("click", () => {
+            socket.disconnect();
+            window.location.href = "menu.html";
+        });
+    </script>
+</body>
+</html>

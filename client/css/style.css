@@ -1,0 +1,379 @@
+/* --- GLOBAL VARIABLES & THEME ACCENTS --- */
+:root {
+    --bg-color: #0b0f19;
+    --card-bg: #161f33;
+    --text-main: #ffffff;
+    --text-muted: #64748b;
+    --neon-green: #00ff87;
+    --accent-blue: #38bdf8;
+    --easy-color: #10b981;
+    --medium-color: #f59e0b;
+    --hard-color: #ef4444;
+}
+
+/* --- BASE STYLES --- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    box-sizing: border-box;
+}
+
+/* --- MATH MATRIX BACKGROUND VISUAL DECORATIONS --- */
+.background-symbols {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.04;
+    background-image: radial-gradient(circle at 30% 20%, #ffffff 1px, transparent 1px),
+                      radial-gradient(circle at 70% 60%, #ffffff 1px, transparent 1px);
+    background-size: 80px 80px;
+}
+
+/* --- LOGO & TYPOGRAPHY STYLE MAPS --- */
+.logo-text {
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 0.5rem;
+    color: var(--neon-green);
+    user-select: none;
+}
+
+.logo-text span {
+    color: var(--accent-blue);
+}
+
+.tagline {
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+    font-weight: 600;
+}
+
+.subtext {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 1.5rem;
+}
+
+/* --- GENERAL BUTTON INTERFACE CONTROLS --- */
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 320px;
+    padding: 1rem;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.15s ease, filter 0.15s ease;
+    margin: 1rem auto;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    background-color: var(--neon-green);
+    color: #000000;
+}
+
+.btn-primary:hover {
+    filter: brightness(1.1);
+}
+
+.btn-secondary {
+    background-color: #111827;
+    color: #ffffff;
+    border: 1px solid #1f2937;
+}
+
+.btn-secondary:hover {
+    background-color: #1f2937;
+}
+
+/* --- MODAL OVERLAYS & CONTAINER WINDOWS --- */
+.main-card {
+    text-align: center;
+    padding: 2rem;
+    width: 100%;
+    max-width: 450px;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(7, 10, 18, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    border: 1px solid #1e293b;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 1rem;
+    background-color: #0f172a;
+    border: 2px solid #1e293b;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 1.1rem;
+    margin: 1.5rem 0;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.modal-content input:focus {
+    outline: none;
+    border-color: var(--neon-green);
+}
+
+.btn-submit {
+    background-color: #2e3752;
+    color: #94a3b8;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* --- LIVE GAME LAYOUT COMPONENT SYSTEM --- */
+.game-header {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2.5rem;
+    box-sizing: border-box;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+}
+
+.stat-value {
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-top: 4px;
+}
+
+.stat-value.score {
+    color: var(--neon-green);
+}
+
+.opponent-status {
+    position: absolute;
+    top: 110px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e293b;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #334155;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.question-card {
+    background-color: var(--card-bg);
+    border-radius: 24px;
+    width: 90%;
+    max-width: 550px;
+    padding: 4.5rem 2rem;
+    text-align: center;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+    margin-bottom: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.mode-indicator {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.equation {
+    font-size: 4rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.input-container {
+    display: flex;
+    gap: 12px;
+    width: 90%;
+    max-width: 550px;
+}
+
+.answer-input {
+    flex: 1;
+    background-color: var(--card-bg);
+    border: 2px solid #1e293b;
+    border-radius: 16px;
+    color: #ffffff;
+    font-size: 1.8rem;
+    padding: 1.1rem;
+    text-align: center;
+    font-weight: 700;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.answer-input:focus {
+    outline: none;
+    border-color: var(--neon-green);
+    box-shadow: 0 0 15px rgba(0, 255, 135, 0.15);
+}
+
+/* Chrome, Safari, Edge, Opera clean arrow removal */
+.answer-input::-webkit-outer-spin-button,
+.answer-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Firefox clean arrow removal */
+.answer-input[type=number] {
+    -moz-appearance: textfield;
+}
+
+.btn-next {
+    background-color: var(--neon-green);
+    color: #000000;
+    width: 75px;
+    height: 70px;
+    border-radius: 16px;
+    font-size: 1.8rem;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: filter 0.15s;
+}
+
+.btn-next:hover {
+    filter: brightness(1.1);
+}
+
+.hint-text {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 1.2rem;
+    letter-spacing: 0.5px;
+}
+
+/* --- MULTIPLAYER MATCHMAKING SCREEN RADAR PIPELINE --- */
+.searching-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+}
+
+.radar {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 255, 135, 0.15);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 2.5rem;
+    position: relative;
+    animation: radar-pulse-outer 2s infinite linear;
+}
+
+.radar-inner {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 255, 135, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: radar-pulse-inner 2s infinite ease-in-out;
+}
+
+.radar-center {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid var(--neon-green);
+    background: rgba(0, 255, 135, 0.2);
+    box-shadow: 0 0 20px rgba(0, 255, 135, 0.6);
+}
+
+/* --- ANIMATION DEFINITIONS --- */
+@keyframes radar-pulse-outer {
+    0% {
+        box-shadow: 0 0 0 0px rgba(0, 255, 135, 0.2), 0 0 0 0px rgba(0, 255, 135, 0.1);
+    }
+    100% {
+        box-shadow: 0 0 0 50px rgba(0, 255, 135, 0), 0 0 0 90px rgba(0, 255, 135, 0);
+    }
+}
+
+@keyframes radar-pulse-inner {
+    0%, 100% {
+        transform: scale(0.92);
+        opacity: 0.6;
+    }
+    50% {
+        transform: scale(1.08);
+        opacity: 1;
+    }
+}
+
+/* --- UTILITY & VISIBILITY CLASSIFICATIONS --- */
+.hidden {
+    display: none !important;
+}
