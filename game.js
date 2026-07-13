@@ -26,16 +26,9 @@ if (roomId) {
     window.location.href = 'menu.html';
 }
 
-// 2. LISTEN FOR LOBBY UPDATES (Player joins/leaves)
+// 2. LISTEN FOR LOBBY UPDATES (Player joins/leaves before game starts)
 socket.on('roomUpdate', (players) => {
-    scoreBoard.innerHTML = ''; // Clear previous entries
-    
-    Object.values(players).forEach(player => {
-        const playerRow = document.createElement('div');
-        playerRow.className = 'player-score-row';
-        playerRow.innerHTML = `<strong>${player.nickname}</strong>: ${player.score} pts`;
-        scoreBoard.appendChild(playerRow);
-    });
+    updateScoreboardDisplay(players);
 
     // If there are 2 players, allow the host to start the game
     if (Object.keys(players).length === 2 && startButton) {
@@ -43,6 +36,22 @@ socket.on('roomUpdate', (players) => {
         startButton.innerText = "Start Match!";
     }
 });
+
+// 2.5 LISTEN FOR REAL-TIME SCORE UPDATES DURING THE MATCH (The Crucial Fix!)
+socket.on('scoreUpdate', (players) => {
+    updateScoreboardDisplay(players);
+});
+
+// Helper function to keep scoreboard perfectly matching the server data
+function updateScoreboardDisplay(players) {
+    scoreBoard.innerHTML = ''; 
+    Object.values(players).forEach(player => {
+        const playerRow = document.createElement('div');
+        playerRow.className = 'player-score-row';
+        playerRow.innerHTML = `<strong>${player.nickname}</strong>: ${player.score} pts`;
+        scoreBoard.appendChild(playerRow);
+    });
+}
 
 // 3. START GAME TRIGGER
 if (startButton) {
@@ -79,7 +88,6 @@ answerInput.addEventListener('input', () => {
     const userAnswer = parseInt(answerInput.value, 10);
     
     if (userAnswer === currentAnswer) {
-        // Clear input field and roll the next math question instantly for smooth gameplay
         answerInput.value = '';
         generateNextQuestion();
         
@@ -88,7 +96,7 @@ answerInput.addEventListener('input', () => {
     }
 });
 
-// 5. SERVER-CONTROLLED MATCH OVER ENGINE (The Fix)
+// 5. SERVER-CONTROLLED MATCH OVER ENGINE
 socket.on('matchOver', (data) => {
     // Lock inputs immediately on both screens
     answerInput.disabled = true;
